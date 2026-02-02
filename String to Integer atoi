@@ -1,0 +1,27 @@
+class Solution:
+    def myAtoi(self, s: str) -> int:
+        i = 0
+        n = len(s)
+        # Skip whitespace
+        while i < n and s[i] == ' ':
+            i += 1
+        if i == n:
+            return 0
+        
+        # Sign
+        sign = 1
+        if s[i] == '+':
+            i += 1
+        elif s[i] == '-':
+            sign = -1
+            i += 1
+        
+        # Digits
+        result = 0
+        while i < n and s[i].isdigit():
+            result = result * 10 + int(s[i])
+            i += 1
+        
+        result *= sign
+        # Clamp
+        return max(-2**31, min(result, 2**31 - 1))
